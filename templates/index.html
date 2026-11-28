@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donation Matcher</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <h1>Donation Matcher</h1>
+      <p class="tagline">Tell us what you have. We'll find a home for it.</p>
+    </header>
+
+    <form id="donation-form" class="panel" novalidate>
+      <label class="field-label" for="item-text">What do you want to donate?</label>
+      <textarea
+        id="item-text"
+        name="text"
+        rows="3"
+        maxlength="1000"
+        placeholder="e.g. working mini-fridge, clean but a bit scuffed"
+      ></textarea>
+
+      <fieldset class="logistics">
+        <legend>How can you get it there?</legend>
+        <div class="options">
+          <label class="option">
+            <input type="radio" name="logistics" value="dropoff" checked>
+            <span>I can drop it off</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="logistics" value="pickup">
+            <span>I need pickup</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <button type="submit" id="submit">Find a match</button>
+
+      <p class="examples">
+        <span class="examples-label">Try</span>
+        <button type="button" class="example"
+                data-text="Working mini-fridge, clean but scuffed. I need someone to pick it up."
+                data-logistics="pickup">mini-fridge, needs pickup</button>
+        <button type="button" class="example"
+                data-text="Two bags of winter coats and some paperback novels. I can drop them off."
+                data-logistics="dropoff">coats and books</button>
+        <button type="button" class="example"
+                data-text="Stained king mattress, springs are shot."
+                data-logistics="dropoff">old mattress</button>
+      </p>
+    </form>
+
+    <section id="results" class="results" aria-live="polite"></section>
+
+    <footer class="foot">
+      {{ org_count }} organizations ·
+      interpreter: {{ 'AI' if llm else 'keyword fallback' }}
+    </footer>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

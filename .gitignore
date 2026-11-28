@@ -1,0 +1,29 @@
+# secrets — never commit
+.env
+.env.*
+!.env.example
+
+# internal working docs — kept locally, not published
+TASKS.md
+DEMO.md
+ANALYSIS.md
+
+# python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# os / editor
+.DS_Store
+*.log
+.idea/
+.vscode/
